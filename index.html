@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Partnership — Shawn Robek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prata&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --n0: #091d31;
+      --n1: #0f304e;
+      --n2: #112b45;
+      --n3: #0d2640;
+      --n4: #0f304e;
+      --n5: #1a4c78;
+      --gold: #9d7a5d;
+      --gold-hi: #b8956e;
+      --gold-lo: #7a5e47;
+      --gold-glass: rgba(157,122,93,0.12);
+      --gold-border: rgba(157,122,93,0.25);
+      --cream: #F7F2E9;
+      --cream2: #EDE4D2;
+      --white: #FFFFFF;
+      --ton-dark: rgba(255,255,255,0.88);
+      --ton-muted: rgba(255,255,255,0.45);
+      --ton-light: #1A1A2E;
+      --ton-light-muted: #5C5C78;
+      --border-dark: rgba(255,255,255,0.07);
+      --serif: 'Prata', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--n1);
+      color: var(--ton-dark);
+      overflow-x: hidden;
+    }
+
+    /* === NAV === */
+    nav#nav {
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      padding:0 52px;height:70px;
+      display:flex;align-items:center;justify-content:space-between;
+      transition:background 0.4s var(--ease),border-color 0.4s;
+      border-bottom:1px solid transparent;
+    }
+    nav#nav.s { background:rgba(15,48,78,0.95);backdrop-filter:blur(14px);border-color:var(--border-dark); }
+    .nav-brand { display:flex;align-items:center;gap:10px;text-decoration:none; }
+    .nav-circle { height:44px;width:44px;object-fit:contain;mix-blend-mode:screen;opacity:0.9; }
+    .nav-tag { font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ton-muted); }
+
+    /* === SIDEBAR TOC === */
+    #toc {
+      position:fixed;right:28px;top:50%;transform:translateY(-50%);
+      z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:0;
+    }
+    .toc-item {
+      display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;
+      text-decoration:none;
+    }
+    .toc-label {
+      font-family:var(--sans);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+      color:var(--ton-muted);opacity:0;transform:translateX(8px);
+      transition:opacity 0.25s,transform 0.25s,color 0.25s;
+      white-space:nowrap;pointer-events:none;
+    }
+    .toc-item:hover .toc-label,
+    .toc-item.active .toc-label { opacity:1;transform:translateX(0); }
+    .toc-item.active .toc-label { color:var(--gold); }
+    .toc-dot {
+      width:5px;height:5px;border-radius:50%;
+      background:rgba(255,255,255,0.2);flex-shrink:0;
+      transition:background 0.25s,transform 0.25s,box-shadow 0.25s;
+    }
+    .toc-item:hover .toc-dot { background:rgba(255,255,255,0.5); }
+    .toc-item.active .toc-dot {
+      background:var(--gold);transform:scale(1.5);
+      box-shadow:0 0 8px rgba(210,164,41,0.5);
+    }
+    .toc-line {
+      width:1px;height:18px;background:rgba(255,255,255,0.06);
+      margin:0 2px 0 auto;
+    }
+    @media (max-width:1100px) { #toc { display:none; } }
+
+    /* === REVEAL SYSTEM === */
+    .r { opacity:0;transform:translateY(28px);transition:opacity 0.75s var(--ease),transform 0.75s var(--ease); }
+    .r.on { opacity:1;transform:none; }
+    .r.d1{transition-delay:0.1s}.r.d2{transition-delay:0.2s}.r.d3{transition-delay:0.3s}
+    .r.d4{transition-delay:0.4s}.r.d5{transition-delay:0.5s}.r.d6{transition-delay:0.6s}
+
+    /* === SHARED === */
+    .wrap { max-width:1200px;margin:0 auto;padding:0 52px; }
+    .wrap-sm { max-width:880px;margin:0 auto;padding:0 52px; }
+
+    .eyebrow {
+      font-family:var(--sans);font-size:11px;font-weight:500;
+      letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+      display:flex;align-items:center;gap:12px;margin-bottom:18px;
+    }
+    .eyebrow::before { content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0; }
+    .eyebrow.dark { color:var(--n4); }
+    .eyebrow.dark::before { background:var(--n4); }
+
+    /* === HERO === */
+    #hero {
+      min-height:100vh;background:linear-gradient(160deg,#1d4077 0%,#0f304e 60%);
+      display:flex;flex-direction:column;justify-content:center;
+      padding:150px 52px 110px;position:relative;overflow:hidden;
+    }
+    #hero::before {
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(210,164,41,0.04) 0%, transparent 70%),
+        repeating-linear-gradient(90deg, transparent, transparent calc(8.333vw - 1px), rgba(255,255,255,0.018) calc(8.333vw - 1px), rgba(255,255,255,0.018) 8.333vw);
+    }
+    #hero::after {
+      content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+      background:linear-gradient(90deg,transparent,var(--border-dark),transparent);
+    }
+    .hero-pre {
+      font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+      display:flex;align-items:center;gap:14px;margin-bottom:52px;
+    }
+    .hero-pre::before { content:'';width:36px;height:1px;background:var(--gold); }
+    .hero-h {
+      font-family:var(--serif);
+      font-size:clamp(44px,6vw,88px);
+      font-weight:300;line-height:1.1;letter-spacing:-1px;
+      color:white;margin-bottom:36px;max-width:780px;
+      word-break:normal;overflow-wrap:break-word;
+    }
+    .hero-h em { font-style:italic;color:var(--gold); }
+    .hero-sub {
+      font-family:var(--sans);font-size:clamp(18px,2vw,24px);font-weight:300;
+      color:var(--ton-muted);margin-bottom:60px;max-width:620px;line-height:1.6;
+    }
+    .hero-stats-strip {
+      display:flex;gap:0;margin-top:60px;padding-top:40px;
+      border-top:1px solid var(--border-dark);max-width:680px;
+    }
+    .hss-item { flex:1;padding-right:32px; }
+    .hss-item + .hss-item {
+      padding-left:32px;padding-right:32px;
+      border-left:1px solid var(--border-dark);
+    }
+    .hss-num { font-family:var(--serif);font-size:32px;font-weight:300;color:white;line-height:1;margin-bottom:6px; }
+    .hss-num em { color:var(--gold);font-style:normal; }
+    .hss-label { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ton-muted); }
+
+    /* === LISTENING === */
+    #listening { background:linear-gradient(160deg,#1d4077 0%,#0f304e 100%);padding:130px 0;border-bottom:1px solid var(--border-dark); }
+    .listen-head { text-align:center;margin-bottom:88px; }
+    .listen-h {
+      font-family:var(--serif);font-size:clamp(36px,4.5vw,60px);font-weight:300;
+      line-height:1.1;margin-bottom:18px;color:white;
+    }
+    .listen-p { font-size:16px;color:var(--ton-muted);max-width:520px;margin:0 auto;line-height:1.75; }
+    .quotes-top { display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border-dark);margin-bottom:1px; }
+    .quotes-bottom { background:var(--border-dark); }
+    .qcard {
+      background:var(--n2);padding:52px;position:relative;
+      transition:background 0.3s;overflow:hidden;
+    }
+    .qcard:hover { background:rgba(12,30,53,0.85); }
+    .qcard::before {
+      content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+      background:var(--gold);transform:scaleY(0);transform-origin:top;
+      transition:transform 0.55s var(--ease);
+    }
+    .qcard.on::before { transform:scaleY(1); }
+    .q-n {
+      font-family:var(--serif);font-size:72px;font-weight:300;line-height:1;
+      color:rgba(210,164,41,0.07);position:absolute;top:20px;right:28px;pointer-events:none;
+    }
+    .q-text {
+      font-family:var(--serif);font-size:20px;font-weight:400;font-style:italic;
+      line-height:1.55;color:white;margin-bottom:20px;position:relative;z-index:1;
+    }
+    .q-interp { font-size:14px;color:var(--ton-muted);line-height:1.75;position:relative;z-index:1; }
+    .q-tag {
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);
+      margin-top:22px;position:relative;z-index:1;
+    }
+    .q-tag::before { content:'';width:14px;height:1px;background:var(--gold); }
+
+    /* === VISION === */
+    #vision { background:var(--n0);padding:100px 0;border-bottom:1px solid var(--border-dark); }
+    .vision-item {
+      background:rgba(255,255,255,0.03);border:1px solid var(--border-dark);
+      padding:40px 52px;display:flex;gap:28px;align-items:flex-start;
+    }
+    .vision-bar { width:2px;min-height:60px;background:var(--gold);flex-shrink:0; }
+    .vision-title { font-family:var(--serif);font-size:22px;color:white;margin-bottom:8px; }
+    .vision-desc { font-size:15px;color:var(--ton-muted);line-height:1.75; }
+
+    /* === DIAGNOSIS === */
+    #situation { background:var(--cream);padding:130px 0;color:var(--ton-light); }
+    .sit-h {
+      font-family:var(--serif);font-size:clamp(36px,4.5vw,60px);font-weight:400;
+      line-height:1.12;color:var(--ton-light);margin-bottom:14px;
+    }
+    .sit-p { font-size:17px;color:var(--ton-light-muted);margin-bottom:72px;max-width:700px;line-height:1.75; }
+    .friction-label {
+      font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:36px;
+      color:var(--ton-light-muted);
+    }
+    .friction-item {
+      background:var(--n1);padding:44px 48px;margin-bottom:2px;
+    }
+    .friction-h {
+      font-family:var(--serif);font-size:19px;font-weight:400;line-height:1.35;
+      color:rgba(255,255,255,0.88);margin-bottom:10px;
+    }
+    .friction-p { font-size:13px;color:var(--ton-muted);line-height:1.75; }
+    .opp-label {
+      font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:36px;margin-top:52px;
+      color:var(--ton-light-muted);
+    }
+    .opp-grid { display:grid;grid-template-columns:1fr 1fr;gap:2px; }
+    .opp-card {
+      background:white;padding:44px 42px;position:relative;overflow:hidden;
+    }
+    .opp-card::after {
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:var(--gold);transform:scaleX(0);transform-origin:left;
+      transition:transform 0.55s var(--ease);
+    }
+    .opp-card.on::after { transform:scaleX(1); }
+    .opp-h {
+      font-family:var(--serif);font-size:19px;font-weight:400;color:var(--ton-light);margin-bottom:10px;
+    }
+    .opp-p { font-size:13px;color:var(--ton-light-muted);line-height:1.75; }
+
+    /* === FRAMEWORK === */
+    #framework { background:linear-gradient(160deg,#0f304e 0%,#1d4077 100%);padding:130px 0; }
+    .fw-head { text-align:center;margin-bottom:88px; }
+    .fw-h {
+      font-family:var(--serif);font-size:clamp(36px,4.5vw,64px);font-weight:300;
+      line-height:1.08;margin-bottom:18px;
+    }
+    .fw-h em { font-style:italic;color:var(--gold); }
+    .fw-p { font-size:16px;color:var(--ton-muted);max-width:560px;margin:0 auto;line-height:1.75; }
+    .pillars { display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch; }
+    .pillar {
+      background:rgba(255,255,255,0.035);border:1px solid var(--border-dark);
+      padding:52px 42px;transition:all 0.35s var(--ease);
+    }
+    .pillar:hover {
+      background:var(--gold-glass);border-color:var(--gold-border);
+      transform:translateY(-5px);
+    }
+    .p-arrow { text-align:center;color:var(--gold);font-size:22px;opacity:0.6;display:flex;align-items:center;justify-content:center; }
+    .p-title { font-family:var(--serif);font-size:30px;font-weight:400;color:white;margin-bottom:8px; }
+    .p-sub { font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:22px; }
+    .p-body { font-size:15px;color:var(--ton-muted);line-height:1.75; }
+
+    /* === PHASES === */
+    #phases { background:white;padding:130px 0;color:var(--ton-light); }
+    .phase-overview {
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,0.07);
+      margin-bottom:72px;
+    }
+    .phase-card {
+      background:var(--cream);padding:36px 32px;text-align:center;
+    }
+    .phase-num { font-family:var(--serif);font-size:44px;font-weight:300;color:var(--cream2);line-height:1;margin-bottom:8px; }
+    .phase-timing { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px; }
+    .phase-name { font-family:var(--serif);font-size:22px;color:var(--ton-light);margin-bottom:6px; }
+    .phase-tag { font-size:13px;color:var(--ton-light-muted); }
+
+    .month-block { margin-bottom:56px; }
+    .month-header {
+      font-family:var(--serif);font-size:24px;font-weight:400;color:var(--ton-light);margin-bottom:6px;
+    }
+    .month-tagline { font-size:14px;color:var(--ton-light-muted);margin-bottom:20px;line-height:1.6; }
+    .month-intro { font-size:15px;color:var(--ton-light-muted);line-height:1.75;margin-bottom:20px; }
+    .month-sub {
+      font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
+      margin-bottom:14px;font-weight:600;
+    }
+    .month-list { list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px; }
+    .month-list li {
+      display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--ton-light-muted);line-height:1.6;
+    }
+    .month-list li::before {
+      content:'';width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:8px;
+    }
+    /* Week 1 callout */
+    .launch-triage {
+      background:var(--n1);padding:36px 40px;margin-bottom:28px;border-left:3px solid var(--gold);
+    }
+    .launch-triage .month-sub { color:var(--gold); }
+    .launch-triage .month-list li { color:var(--ton-muted); }
+    .launch-triage .month-list li::before { background:var(--gold); }
+    .lt-badge {
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:10px;letter-spacing:2px;text-transform:uppercase;
+      padding:4px 10px;background:var(--gold);color:var(--n0);font-weight:700;
+      margin-bottom:14px;
+    }
+
+    /* === INVESTMENT === */
+    #investment { background:linear-gradient(160deg,#1d4077 0%,#0f304e 100%);padding:130px 0; }
+    .inv-head { text-align:center;margin-bottom:88px; }
+    .inv-h {
+      font-family:var(--serif);font-size:clamp(38px,5.5vw,76px);font-weight:300;
+      line-height:1.0;margin-bottom:22px;
+    }
+    .inv-h em { font-style:italic;color:var(--gold); }
+
+    .inv-grid { display:grid;grid-template-columns:1fr 1.4fr;gap:1px;background:var(--border-dark); }
+    .inv-card { padding:60px 50px; }
+    .inv-card.secondary { background:var(--n2); }
+    .inv-card.primary { background:var(--n3);border:1px solid var(--gold-border); }
+    .inv-badge {
+      display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:2px;
+      text-transform:uppercase;padding:5px 12px;margin-bottom:28px;
+    }
+    .inv-badge.std { background:transparent;color:var(--ton-muted);border:1px solid var(--border-dark); }
+    .inv-badge.rec { background:var(--gold);color:var(--n0);font-weight:700; }
+    .inv-price {
+      font-family:var(--serif);font-size:54px;font-weight:300;color:white;line-height:1;
+    }
+    .inv-price sup { font-size:24px;color:var(--ton-muted);vertical-align:super;margin-right:2px; }
+    .inv-unit { font-size:14px;color:var(--ton-muted);margin-top:8px; }
+    .inv-total { font-size:14px;color:var(--gold);margin-top:5px;margin-bottom:36px; }
+    .inv-body { font-size:15px;color:var(--ton-muted);line-height:1.75; }
+    .inv-body p { margin-bottom:20px; }
+    .inv-body strong { color:rgba(255,255,255,0.8);font-weight:600; }
+    .inv-divider { height:1px;background:var(--border-dark);margin:28px 0; }
+    .inv-deliverable {
+      display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;
+      font-size:14px;color:rgba(255,255,255,0.72);line-height:1.6;
+    }
+    .inv-deliverable .arrow { color:var(--gold);flex-shrink:0; }
+
+    /* Phase table inside partnership card */
+    .inv-table { width:100%;border-collapse:collapse;margin-top:24px; }
+    .inv-table th {
+      font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ton-muted);
+      text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-dark);
+    }
+    .inv-table td {
+      font-size:13px;color:rgba(255,255,255,0.6);line-height:1.55;
+      padding:14px 12px;border-bottom:1px solid var(--border-dark);vertical-align:top;
+    }
+    .inv-table td:first-child { color:var(--gold);font-weight:500;white-space:nowrap; }
+
+    .inv-why-title {
+      font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ton-muted);
+      margin-top:36px;margin-bottom:18px;
+    }
+    .inv-why-item { margin-bottom:18px; }
+    .inv-why-item p { font-size:14px;color:var(--ton-muted);line-height:1.75; }
+
+    .inv-exit { font-size:14px;color:var(--ton-muted);line-height:1.75;margin-top:28px;padding-top:28px;border-top:1px solid var(--border-dark); }
+    .inv-credit { font-size:13px;color:var(--gold);margin-top:14px;font-style:italic; }
+
+    /* === FIRST 90 DAYS === */
+    #ship { background:linear-gradient(160deg,#0f304e 0%,#1d4077 100%);padding:130px 0; }
+    .ship-h {
+      font-family:var(--serif);font-size:clamp(32px,4vw,54px);font-weight:300;
+      line-height:1.12;max-width:660px;margin-bottom:16px;
+    }
+    .ship-h em { font-style:italic;color:var(--gold); }
+    .ship-p { font-size:16px;color:var(--ton-muted);max-width:550px;line-height:1.75;margin-bottom:80px; }
+
+    .swim-table { width:100%;border-collapse:collapse; }
+    .swim-table th {
+      font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ton-muted);
+      text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-dark);
+    }
+    .swim-table th:first-child { width:160px; }
+    .swim-table td {
+      font-size:13px;color:rgba(255,255,255,0.6);line-height:1.55;
+      padding:18px 16px;border-bottom:1px solid var(--border-dark);vertical-align:top;
+    }
+    .swim-table td:first-child {
+      font-family:var(--serif);font-size:14px;color:rgba(255,255,255,0.75);font-weight:400;
+      white-space:nowrap;
+    }
+    /* Jesika rows highlighted */
+    .swim-table tr.jesika-row td {
+      background:rgba(157,122,93,0.06);
+      border-left:2px solid var(--gold);
+    }
+    .swim-table tr.jesika-row td:first-child {
+      color:var(--gold);
+    }
+
+    /* === PROTECT === */
+    #protect { background:var(--cream);padding:130px 0;color:var(--ton-light); }
+    .pro-h {
+      font-family:var(--serif);font-size:clamp(36px,4vw,56px);font-weight:400;
+      line-height:1.12;color:var(--ton-light);max-width:640px;margin-bottom:14px;
+    }
+    .pro-h em { font-style:italic;color:var(--n4); }
+    .pro-p { font-size:16px;color:var(--ton-light-muted);max-width:520px;line-height:1.75;margin-bottom:72px; }
+    .pro-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,0.06); }
+    .pro-item {
+      background:white;padding:44px 42px;position:relative;overflow:hidden;
+    }
+    .pro-item::after {
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:var(--n4);transform:scaleX(0);transform-origin:left;
+      transition:transform 0.55s var(--ease);
+    }
+    .pro-item.on::after { transform:scaleX(1); }
+    .pro-name {
+      font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ton-light);margin-bottom:10px;
+    }
+    .pro-desc { font-size:14px;color:var(--ton-light-muted);line-height:1.75; }
+    /* Elevated items 1 and 6 */
+    .pro-item.elevated .pro-name { font-size:24px;color:var(--n1); }
+    .pro-item.elevated { border-left:3px solid var(--gold); }
+
+    /* === TESTIMONIALS === */
+    #testimonials { background:linear-gradient(160deg,#1d4077 0%,#0f304e 100%);padding:130px 0; }
+    .testi-head { text-align:center;margin-bottom:72px; }
+    .testi-h {
+      font-family:var(--serif);font-size:clamp(30px,4vw,50px);font-weight:300;line-height:1.2;color:white;
+    }
+    .testi-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border-dark); }
+    .testi-card {
+      background:var(--n3);padding:60px;position:relative;transition:background 0.3s;overflow:hidden;
+    }
+    .testi-card:hover { background:rgba(16,49,79,0.6); }
+    .testi-text {
+      font-family:var(--serif);font-size:20px;font-weight:300;font-style:italic;
+      line-height:1.7;color:rgba(255,255,255,0.9);margin-bottom:36px;position:relative;z-index:1;
+    }
+    .testi-author { display:flex;align-items:center;gap:16px; }
+    .testi-line { width:22px;height:1px;background:var(--gold); }
+    .testi-name { font-weight:600;font-size:14px;color:white;margin-bottom:3px; }
+    .testi-role { font-size:12px;color:var(--ton-muted); }
+
+    /* === THE PLAN === */
+    #plan-recap { background:var(--cream);padding:80px 0;color:var(--ton-light); }
+    .plan-steps { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,0.07); }
+    .plan-step {
+      background:white;padding:52px 40px;position:relative;overflow:hidden;
+    }
+    .plan-step::after {
+      content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+      background:var(--gold);transform:scaleX(0);transform-origin:left;
+      transition:transform 0.7s var(--ease);
+    }
+    .plan-step.on::after { transform:scaleX(1); }
+    .plan-n {
+      font-family:var(--serif);font-size:72px;font-weight:300;line-height:1;
+      color:var(--cream2);margin-bottom:20px;user-select:none;
+    }
+    .plan-h { font-family:var(--serif);font-size:24px;font-weight:400;color:var(--ton-light);margin-bottom:14px; }
+    .plan-p { font-size:14px;color:var(--ton-light-muted);line-height:1.75; }
+
+    /* === CTA === */
+    #cta {
+      background:linear-gradient(160deg,#0f304e 0%,#1d4077 100%);padding:150px 0;text-align:center;position:relative;overflow:hidden;
+    }
+    #cta::before {
+      content:'';position:absolute;top:-280px;left:50%;transform:translateX(-50%);
+      width:900px;height:900px;
+      background:radial-gradient(ellipse,rgba(210,164,41,0.05) 0%,transparent 68%);
+      pointer-events:none;
+    }
+    #cta-circle {
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);
+      width:700px;height:auto;opacity:0.055;mix-blend-mode:screen;pointer-events:none;
+    }
+    .cta-h {
+      font-family:var(--serif);font-size:clamp(36px,5vw,68px);font-weight:300;
+      line-height:1.1;margin-bottom:56px;color:white;
+    }
+    .cta-h em { font-style:italic;color:var(--gold); }
+    .cta-team {
+      display:flex;justify-content:center;gap:48px;
+      padding-top:48px;border-top:1px solid var(--border-dark);
+    }
+    .cta-member { text-align:center; }
+    .cta-ava {
+      width:68px;height:68px;border-radius:50%;background:var(--n3);
+      margin:0 auto 14px;overflow:hidden;border:2px solid var(--gold-border);
+    }
+    .cta-ava img { width:100%;height:100%;object-fit:cover; }
+    .cta-mname { font-weight:600;font-size:14px;color:white;margin-bottom:3px; }
+    .cta-mrole { font-size:12px;color:var(--gold); }
+
+    /* === FOOTER === */
+    footer {
+      background:#091d31;padding:36px 0;border-top:1px solid var(--border-dark);
+    }
+    .foot-inner { display:flex;justify-content:space-between;align-items:center; }
+    .foot-copy { font-size:12px;color:var(--ton-muted); }
+
+    /* === RESPONSIVE === */
+    @media (max-width:1024px) {
+      .pillars { grid-template-columns:1fr; }
+      .p-arrow { display:none; }
+      .inv-grid { grid-template-columns:1fr; }
+      .phase-overview { grid-template-columns:1fr; }
+    }
+    @media (max-width:768px) {
+      .wrap,.wrap-sm { padding:0 24px; }
+      nav#nav { padding:0 24px; }
+      #hero { padding:120px 24px 80px; }
+      .quotes-top { grid-template-columns:1fr; }
+      .opp-grid { grid-template-columns:1fr; }
+      .pro-grid { grid-template-columns:1fr 1fr; }
+      .testi-grid { grid-template-columns:1fr; }
+      .plan-steps { grid-template-columns:1fr; }
+      .cta-team { flex-wrap:wrap;gap:24px; }
+      .nav-tag { display:none; }
+      .hero-stats-strip { flex-wrap:wrap;gap:24px; }
+      .hss-item + .hss-item { border-left:none;padding-left:0; }
+      .swim-table { display:block;overflow-x:auto; }
+    }
+    @media (max-width:480px) {
+      .pro-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <img class="nav-circle" src="ia-assets/logo-circle.png" alt="Illuminated">
+  </a>
+  <span class="nav-tag">90-Day Growth Partnership &middot; Prepared for Shawn Robek &amp; Jesika Casey</span>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section id="hero">
+  <div class="hero-pre r">
+    <span>Prepared for &middot; Shawn Robek &middot; Jesika Casey &middot; March 2026</span>
+  </div>
+
+  <h1 class="hero-h r d1">
+    An NBA Hall of Famer trusts your hands. The internet doesn't know your name. <em>We're here to fix that.</em>
+  </h1>
+
+  <p class="hero-sub r d2">
+    27 years. Three books. A 30-day course. A 10,000-person email list. A methodology that's changed thousands of lives. All of it exists. None of it is wired together. This proposal is the wiring.
+  </p>
+
+  <div class="hero-stats-strip r d3">
+    <div class="hss-item">
+      <div class="hss-num"><em>27</em></div>
+      <div class="hss-label">Years of clinical practice</div>
+    </div>
+    <div class="hss-item">
+      <div class="hss-num" style="font-size:18px;line-height:1.8;"><em>PGA &middot; NHL &middot; Olympics</em></div>
+      <div class="hss-label">Elite credentials</div>
+    </div>
+    <div class="hss-item">
+      <div class="hss-num"><em>10K+</em></div>
+      <div class="hss-label">Email database ready to activate</div>
+    </div>
+    <div class="hss-item">
+      <div class="hss-num"><em>3</em></div>
+      <div class="hss-label">Books written and waiting</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHAT WE HEARD ======= -->
+<section id="listening">
+  <div class="wrap">
+    <div class="listen-head r">
+      <h2 class="listen-h">What We Heard</h2>
+      <p class="listen-p">You said four things on that call that shaped this entire proposal. None of them were about marketing.</p>
+    </div>
+
+    <!-- 3 across top -->
+    <div class="quotes-top">
+      <div class="qcard r">
+        <div class="q-n">01</div>
+        <div class="q-text">"We've completely hit the ceiling of our knowledge on how to get to the next level."</div>
+        <div class="q-interp">This isn't a marketing problem. It's a leadership gap. You've built a world-class clinical practice on referrals, reputation, and relationships. That got you here. Getting from here to a community of thousands, a named methodology, and a franchise model requires a different system. We're building that system.</div>
+        <div class="q-tag">The ceiling</div>
+      </div>
+
+      <div class="qcard r d1">
+        <div class="q-n">02</div>
+        <div class="q-text">"We've hired people and created a whole other job for ourselves on top of the job we already had."</div>
+        <div class="q-interp">This happened more than once. Agencies and contractors who handed you a strategy, wished you luck, and left you to execute. What you got was more work, not more results. This partnership is built around one constraint you named yourself: this cannot become your job. The roadmap tells us what to build. The milestones tell Jesika whether it's working. You stay in the treatment room. We stay in ours.</div>
+        <div class="q-tag">The pattern</div>
+      </div>
+
+      <div class="qcard r d2">
+        <div class="q-n">03</div>
+        <div class="q-text">"How do I tell somebody in under three seconds that they got to fix their brain, stomach, and back?"</div>
+        <div class="q-interp">Your 3-Pillar System is your competitive advantage. It's also your messaging challenge. Structural Performance, Internal Performance, Mental Performance: three systems that fail together and heal together. You know this. Your patients discover it. But a stranger on your website has three seconds to understand why you're different from every other chiropractor, and right now, that message isn't landing. We fix that in Month 1.</div>
+        <div class="q-tag">The messaging gap</div>
+      </div>
+    </div>
+
+    <!-- Quote 4: full-width — the vision turn -->
+    <div class="quotes-bottom">
+      <div class="qcard r d3" style="border-top:1px solid var(--border-dark);">
+        <div class="q-n">04</div>
+        <div class="q-text" style="font-size:24px;max-width:800px;">"The book and course are a portal for me to develop a community where I can be a public figure that speaks to these people authentically."</div>
+        <div class="q-interp" style="max-width:800px;">You're not selling a course. You're building a community of people who believe they can heal, led by someone who proved it on his own body first. The book is the entry point. The course is the experience. The community is the destination. Everything in this proposal is engineered to build that community, because that's what makes the franchise possible, and it's what lets you stop pouring your energy into one-on-one until there's nothing left.</div>
+        <div class="q-tag">The vision</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= VISION ======= -->
+<section id="vision">
+  <div class="wrap-sm">
+    <div class="eyebrow r" style="justify-content:center;margin-bottom:28px;">The Vision</div>
+    <h2 class="r d1" style="font-family:var(--serif);font-size:clamp(36px,4.5vw,60px);font-weight:300;line-height:1.12;color:white;text-align:center;margin-bottom:60px;">Where Shawn Robek<br>is going.</h2>
+    <div style="display:flex;flex-direction:column;gap:2px;" class="r d2">
+      <div class="vision-item">
+        <div class="vision-bar"></div>
+        <div>
+          <div class="vision-title">A community that trusts you before they meet you.</div>
+          <div class="vision-desc">1,000+ people who believe in your methodology, engage with your content, and buy what you build next, the way you buy Donald Miller's. The book and course are entry points. The community is the product.</div>
+        </div>
+      </div>
+      <div class="vision-item">
+        <div class="vision-bar"></div>
+        <div>
+          <div class="vision-title">A personal brand that matches the career you've already built.</div>
+          <div class="vision-desc">PGA Tour. Olympic Training Center. NHL All-Stars. An NBA Hall of Famer. 27 years of clinical results. A digital presence that reflects all of it, not hides it.</div>
+        </div>
+      </div>
+      <div class="vision-item">
+        <div class="vision-bar"></div>
+        <div>
+          <div class="vision-title">The foundation for a franchise model that changes the industry.</div>
+          <div class="vision-desc">Not The Joint. Not a volume play. A model built on your methodology, staffed by practitioners you've trained, serving the people who deserve better than the insurance mill. The community, the brand, and the named methodology all feed the franchise. This engagement builds the first layer.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= DIAGNOSIS ======= -->
+<section id="situation">
+  <div class="wrap">
+    <div class="eyebrow dark r">The Diagnosis</div>
+    <h2 class="sit-h r d1">Where Shawn Robek<br>stands today.</h2>
+    <p class="sit-p r d2">You've built 27 years of clinical excellence, a library of elite testimonials, a completed book, a 30-day course, a 56-episode podcast archive, and a 10,000-person email list. The assets are extraordinary. They're also disconnected, unnamed, and invisible to the people who need them most. And right now, you're in the middle of a live launch with no strategy behind it.</p>
+
+    <div class="friction-label r d2">The current friction</div>
+
+    <div class="r d2">
+      <div class="friction-item">
+        <div class="friction-h">27 years of elite work, functionally invisible online.</div>
+        <div class="friction-p">An NHL All-Star, an MLB pitcher, and an NBA Hall of Famer vouch for your work. 142 five-star reviews across your practice. A 56-episode podcast with 10+ hours of your unscripted clinical philosophy. Three completed books. A 30-day course. None of it is wired together. None of it is discoverable by the people who would change their minds if they saw it.</div>
+      </div>
+      <div class="friction-item">
+        <div class="friction-h">A methodology that's described but not named.</div>
+        <div class="friction-p">The 3-Pillar System is your genuine clinical differentiator. Structural Performance, Internal Performance, Mental Performance: three domains that every competitor treats in isolation, if they treat them at all. But right now, the system is described the same way every chiropractor describes their approach: "we're better." In a market where 60,000 chiropractors say that, the methodology needs to become something people ask for by name, train under, and credential themselves in. That's the gap between a practice and a platform.</div>
+      </div>
+      <div class="friction-item">
+        <div class="friction-h">A live launch happening right now with no strategy behind it.</div>
+        <div class="friction-p">Your book launched this week. Your course launches next week. Your marketing plan for both is the same approach that's underperformed every time before: post on social, email your list, maybe run some ads. You said it yourself: "Is what everybody does. What are we going to do to be different?" Meanwhile, you have a 10,000+ email database that probably hasn't been segmented, sequenced, or strategically activated for this launch. Every week without a proper launch strategy is revenue walking past a door that's technically open but functionally invisible. This is the pattern: extraordinary products, no launch infrastructure. The book and course are too good for the same ending as everything else you've built.</div>
+      </div>
+    </div>
+
+    <div class="opp-label r d3">The opportunity we see</div>
+
+    <div class="opp-grid r d3">
+      <div class="opp-card">
+        <div class="opp-h">Activate what already exists.</div>
+        <div class="opp-p">We're not building from scratch. We're surfacing the 27 years of proof, methodology, and credibility that's already there and currently invisible. Your podcast archive alone could fuel 12 months of content without recording a single new episode. Your testimonials from Thompson, Taillon, and Collins belong in front of every visitor who lands on your site. Conservative estimate: $50K+ in content and IP sitting unused. The first job isn't building. It's deploying.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-h">Name the methodology.</div>
+        <div class="opp-p">When the 3-Pillar System has a proper name and positioning, three things unlock simultaneously. Patients understand in seconds why you're different. Practitioners seek you out to learn the framework, not just a technique. And the franchise model becomes possible, because you can franchise a named system with documented positioning. You can't franchise "what Shawn does."</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-h">Capture the live launch before the window closes.</div>
+        <div class="opp-p">The book is live. The course drops in days. You have a 10,000+ email list. Your course is priced at $1,497. If even 1% of that list converts through a proper launch sequence, that's $149,000 in course revenue, five times the cost of the full 90-day partnership. The math only works if there's a strategy behind the launch, and right now there isn't one. We don't wait 30 days to address this. Week 1 of the engagement includes launch triage: email list health audit, segmentation, a reintroduction sequence for warm contacts, and a course launch campaign. The long-term brand strategy gets built in parallel. The live opportunity gets addressed immediately.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-h">Build the bridge from clinician to public figure.</div>
+        <div class="opp-p">You said the energy you have for connection needs to go to the masses, not one to one. The community model is that bridge. The book is the entry point. The course is the experience. The community is where the relationship lives. And none of it requires you to be in the treatment room, pouring your emotional energy into individual patients until there's nothing left for yourself, for Jesika, or for the people you care about.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FRAMEWORK ======= -->
+<section id="framework">
+  <div class="wrap">
+    <div class="fw-head r">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:22px;">Our Approach</div>
+      <h2 class="fw-h">The Illuminated Growth Framework<br><em>aligns what most growth partners treat separately.</em></h2>
+      <p class="fw-p">Marketing, sales, and service only go so far on their own. When they operate independently, the insights that drive growth stay trapped in each area. The Illuminated Growth Framework aligns how you engage, close, and delight so they work together to drive faster, stronger growth.</p>
+    </div>
+
+    <div class="pillars r d1">
+      <div class="pillar">
+        <div class="p-title">Marketing</div>
+        <div class="p-sub">That surfaces your expertise to the right people</div>
+        <div class="p-body">We identify how your personal brand attracts the right audiences: former athletes in pain, practitioners who want to learn your methodology, elite performance buyers, and high-performers who need a quarterback for their health. Then we align your messaging, content, and channels so each audience feels like the brand was built for them.</div>
+      </div>
+      <div class="p-arrow">&rarr;</div>
+      <div class="pillar">
+        <div class="p-title">Sales</div>
+        <div class="p-sub">That converts trust into community</div>
+        <div class="p-body">We look at how strangers become believers and believers become buyers. The book leads to the course. The course leads to the community. The community leads to long-term engagement, practitioner interest, and franchise readiness. We build the path so each step feels natural, not forced.</div>
+      </div>
+      <div class="p-arrow">&rarr;</div>
+      <div class="pillar">
+        <div class="p-title">Service</div>
+        <div class="p-sub">That delights and fuels referrals</div>
+        <div class="p-body">Your patient reviews already prove you nail this in the treatment room. The challenge is replicating that experience digitally: in the course, in the community, in every touchpoint someone has with your brand. We make sure the online experience matches the in-person one that's been generating five-star reviews for 27 years.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= HOW IT UNFOLDS ======= -->
+<section id="phases">
+  <div class="wrap">
+    <div class="eyebrow dark r">How It Unfolds</div>
+    <h2 class="r d1" style="font-family:var(--serif);font-size:clamp(36px,4vw,58px);font-weight:400;line-height:1.12;color:var(--ton-light);margin-bottom:80px;">Three phases.<br>One commitment.</h2>
+
+    <!-- Phase overview cards -->
+    <div class="phase-overview r d1">
+      <div class="phase-card">
+        <div class="phase-num">01</div>
+        <div class="phase-timing">Month 1</div>
+        <div class="phase-name">Blueprint</div>
+        <div class="phase-tag">The foundation for everything that follows.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">02</div>
+        <div class="phase-timing">Month 2</div>
+        <div class="phase-name">Build</div>
+        <div class="phase-tag">Strategy becomes visible.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">03</div>
+        <div class="phase-timing">Month 3</div>
+        <div class="phase-name">Amplify</div>
+        <div class="phase-tag">Your growth engine starts running.</div>
+      </div>
+    </div>
+
+    <!-- Month 1 detail -->
+    <div class="month-block r d2">
+      <div class="month-header">Month 1 &middot; Blueprint</div>
+      <div class="month-tagline">The foundation for everything that follows. The live launch gets addressed immediately.</div>
+      <div class="month-intro">We learn everything about your brand, your audiences, and your goals, then build the roadmap that drives everything after. But because your book just launched and the course drops in days, we don't wait 30 days to act on the live opportunity.</div>
+
+      <!-- Week 1 Launch Triage callout -->
+      <div class="launch-triage">
+        <div class="lt-badge">Immediate</div>
+        <div class="month-sub">Week 1 &mdash; Launch Triage</div>
+        <ul class="month-list">
+          <li>Email list health audit: engagement levels, segmentation, deliverability</li>
+          <li>Launch sequence strategy for the warm segment of your 10K+ list</li>
+          <li>Course launch campaign architecture: what goes out, to whom, in what order</li>
+          <li>48-hour action plan so the course drop has a real strategy behind it</li>
+        </ul>
+      </div>
+
+      <div class="month-sub" style="color:var(--gold);">Weeks 2-4 &mdash; Blueprint (concurrent)</div>
+      <ul class="month-list">
+        <li>Deep dive into your personal brand, clinical methodology, and product ecosystem</li>
+        <li>Audit every existing asset: book, course, podcast archive, testimonials, websites</li>
+        <li>Position the 3-Pillar System as a named mechanism with differentiation language</li>
+        <li>Build the message hierarchy for ShawnRobek.com: right message, right audience, first 8 seconds</li>
+        <li>Deliver a custom blueprint report and 90-day execution roadmap</li>
+      </ul>
+    </div>
+
+    <!-- Month 2 detail -->
+    <div class="month-block r d3">
+      <div class="month-header">Month 2 &middot; Build</div>
+      <div class="month-tagline">Strategy becomes visible.</div>
+      <div class="month-intro">Your growth team is in place and executing. The positioning goes live while longer-term assets take shape.</div>
+      <ul class="month-list">
+        <li>Deploy updated messaging across ShawnRobek.com and key touchpoints</li>
+        <li>Activate the 10,000-email database with a strategic reintroduction sequence</li>
+        <li>Build the book-to-course-to-community funnel</li>
+        <li>Begin podcast archive mining: identify highest-value clips for content deployment</li>
+        <li>Confirm analytics and tracking so every dollar is measurable</li>
+      </ul>
+    </div>
+
+    <!-- Month 3 detail -->
+    <div class="month-block r d4">
+      <div class="month-header">Month 3 &middot; Amplify</div>
+      <div class="month-tagline">Your growth engine starts running.</div>
+      <div class="month-intro">Continued execution against roadmap priorities with clear communication and regular reviews.</div>
+      <ul class="month-list">
+        <li>Content engine running from podcast archive (no new recording required)</li>
+        <li>Distribution strategy live across identified channels</li>
+        <li>Elite Provider Network positioned for agents, GMs, and performance staff</li>
+        <li>Monthly results review with your dedicated growth strategist</li>
+        <li>Roadmap adjusted based on real data, not guesses</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======= INVESTMENT ======= -->
+<section id="investment">
+  <div class="wrap">
+    <div class="inv-head r">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:22px;">The Investment</div>
+      <h2 class="inv-h">Aligned with where <em>you're going.</em></h2>
+    </div>
+
+    <div class="inv-grid r d1">
+      <!-- Blueprint (smaller, secondary) -->
+      <div class="inv-card secondary">
+        <div class="inv-badge std">The Blueprint</div>
+        <div class="inv-price"><sup>$</sup>10,000</div>
+        <div class="inv-unit">One month. Full clarity.</div>
+        <div class="inv-divider"></div>
+        <div class="inv-body">
+          <p>The Blueprint is Month 1. Full immersion into your personal brand: not to tell you what you're missing, but to surface the 27 years of proof, methodology, and credibility that's already there and currently invisible.</p>
+          <p><strong>What you walk away with:</strong></p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="inv-deliverable"><span class="arrow">&rarr;</span><span><strong>Launch triage from Week 1.</strong> Because your book is live and the course drops in days, we don't spend 30 days researching while the opportunity passes. Week 1 includes an email list health audit, launch sequence strategy, and a course launch campaign so this product doesn't follow the same trajectory as everything else you've built. The long-term Blueprint gets built in parallel.</span></div>
+          <div class="inv-deliverable"><span class="arrow">&rarr;</span><span><strong>Every asset mapped.</strong> Credentials, content, products, testimonials, proof. So you stop building things that already exist and start deploying the ones that have been collecting dust.</span></div>
+          <div class="inv-deliverable"><span class="arrow">&rarr;</span><span><strong>The 3-Pillar System, properly named and positioned.</strong> Your methodology becomes a framework people ask for by name, not a website section they scroll past. This is the foundation for the community, the franchise, and everything downstream.</span></div>
+          <div class="inv-deliverable"><span class="arrow">&rarr;</span><span><strong>A content engine you don't have to create.</strong> 56 podcast episodes inventoried and prioritized. You've already done the work. We turn it into the content system that reaches the masses without draining the clinician.</span></div>
+          <div class="inv-deliverable"><span class="arrow">&rarr;</span><span><strong>A site that speaks to the right person in the first 8 seconds.</strong> Message hierarchy that puts Thompson, Taillon, and Collins in front of the people who'd change their mind if they saw them. No more "confusing anybody that comes to the site."</span></div>
+          <div class="inv-deliverable"><span class="arrow">&rarr;</span><span><strong>A 90-day roadmap that doesn't become your job.</strong> Sequenced, milestoned, accountable. So this isn't another $10,000 that creates a new full-time job. It's the first $10,000 with a map Jesika can hold us to.</span></div>
+        </div>
+        <div class="inv-exit">You own everything we produce. The Blueprint stands on its own. If you don't feel confident moving forward, you walk away with a roadmap any team can execute.</div>
+      </div>
+
+      <!-- 90-Day Partnership (larger, primary) -->
+      <div class="inv-card primary">
+        <div class="inv-badge rec">Recommended</div>
+        <div style="font-family:var(--serif);font-size:24px;color:white;margin-bottom:8px;">90-Day Growth Partnership</div>
+        <div class="inv-price"><sup>$</sup>10,000</div>
+        <div class="inv-unit">per month &middot; $30,000 over 3 months</div>
+        <div class="inv-divider"></div>
+        <div class="inv-body">
+          <p>The Blueprint tells you what to do. The partnership does it. And the live launch gets rescued in Week 1.</p>
+          <p>Most agencies would tell you to wait three months for results. We start with the opportunity that's live right now: your book launched this week, your course drops in days, and you have a 10,000+ email list with no launch strategy behind it. Your course is priced at $1,497. If even 1% of that list converts through a proper launch sequence, that's $149,000 in course revenue, five times the cost of the full partnership. The question isn't whether you can afford this engagement. It's what it costs to launch without a strategy for the fourth time.</p>
+          <p>Because the commitment is in place from day one, we act on the live opportunity immediately while building the long-term engine. No gap between strategy and execution. No handoff. No "figure it out on your end."</p>
+        </div>
+
+        <table class="inv-table">
+          <thead><tr><th>Phase</th><th>Timing</th><th>What Happens</th></tr></thead>
+          <tbody>
+            <tr><td>Launch Triage</td><td>Week 1</td><td>Email list audit. Segmentation. Launch sequence for warm contacts. Course drop campaign. The live opportunity gets a strategy before the window closes.</td></tr>
+            <tr><td>Blueprint</td><td>Weeks 2-4</td><td>Everything you've built in 27 years: mapped, named, prioritized. The 3-Pillar System positioned. Your content archive inventoried. Roadmap delivered.</td></tr>
+            <tr><td>Build</td><td>Month 2</td><td>Positioning goes live. Content engine starts running. Book-to-community funnel built. ShawnRobek.com stops confusing people and starts converting them.</td></tr>
+            <tr><td>Amplify</td><td>Month 3</td><td>Distribution live. Podcast archive deployed. Elite Provider Network positioned. Measurable results reviewed. Roadmap adjusted based on data.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="inv-why-title">Why this is different from the last time you invested $10,000:</div>
+
+        <div class="inv-why-item">
+          <p>First, we don't research for 30 days while a live launch dies. The course launch gets a strategy in Week 1. You'll see action before the Blueprint is even finished.</p>
+        </div>
+        <div class="inv-why-item">
+          <p>Second, this engagement is built around the constraint you named: this cannot become your job. You've hired people before and what you got was "a whole other job on top of the job you already had." The roadmap tells us what to build. The milestones tell Jesika whether it's working. Your total time commitment: 3-4 hours in Month 1, 1-2 hours per month after that.</p>
+        </div>
+        <div class="inv-why-item">
+          <p>Third, at the end of 90 days you have a personal brand that matches the career you've already built, not another shelf item. Named methodology. Activated email list. Content engine running. A community taking shape. And real data showing what's working, so the decision to continue is based on evidence, not hope.</p>
+        </div>
+
+        <div class="inv-exit">If at the end of Month 1 you don't feel confident continuing, you walk away with a complete Blueprint any team can execute. The remaining two months are yours to greenlight once you've seen the work.</div>
+        <div class="inv-credit">For clients who begin with the standalone Blueprint and decide to continue, the $10,000 Blueprint investment applies toward Month 2 of the partnership.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FIRST 90 DAYS ======= -->
+<section id="ship">
+  <div class="wrap">
+    <div class="eyebrow r">The First 90 Days</div>
+    <h2 class="ship-h r d1">What to expect as <em>we get started.</em></h2>
+    <p class="ship-p r d2">You're making a commitment to the path forward. Here's what that looks like.</p>
+
+    <div class="r d2">
+      <table class="swim-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Week 1</th>
+            <th>Weeks 2-4</th>
+            <th>Month 2</th>
+            <th>Month 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Partnership Phase</td>
+            <td>Launch Triage</td>
+            <td>Blueprint</td>
+            <td>Build</td>
+            <td>Amplify</td>
+          </tr>
+          <tr>
+            <td>Your Brand</td>
+            <td>Email list audit. Launch sequence built. Course drop campaign live.</td>
+            <td>Map every asset. Name the methodology. Build the roadmap.</td>
+            <td>Positioning goes live. Quick wins ship. Funnel built.</td>
+            <td>Distribution running. Content engine live. Results measured.</td>
+          </tr>
+          <tr>
+            <td>Growth Team</td>
+            <td>Core team deployed</td>
+            <td>Full team assembled</td>
+            <td>Execute</td>
+            <td>Deliver impact</td>
+          </tr>
+          <tr class="jesika-row">
+            <td>Your Time Commitment</td>
+            <td>1-2 hours (list access, course details, approvals)</td>
+            <td>2-3 hours (interviews, review, feedback)</td>
+            <td>1-2 hours/month (approvals, check-ins)</td>
+            <td>1-2 hours/month (reviews, direction)</td>
+          </tr>
+          <tr class="jesika-row">
+            <td>Jesika's Visibility</td>
+            <td>Launch campaign metrics (sends, opens, clicks, conversions)</td>
+            <td>Full roadmap with milestones delivered</td>
+            <td>Progress against milestones reported</td>
+            <td>Results data with clear next steps</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHAT WE WILL NOT DO ======= -->
+<section id="protect">
+  <div class="wrap">
+    <div class="eyebrow dark r">Stability</div>
+    <h2 class="pro-h r d1">What we <em>will not</em> do.</h2>
+    <p class="pro-p r d2">A new growth partner is change enough. Here's what stays the same, and what will never happen.</p>
+
+    <div class="pro-grid">
+      <div class="pro-item elevated r">
+        <div class="pro-name">No new job for you.</div>
+        <div class="pro-desc">This engagement is built around one constraint: this cannot become your job. The roadmap tells us what to build. You don't execute it, manage it, or project-manage us. If something needs your input, we'll ask specifically and briefly.</div>
+      </div>
+      <div class="pro-item r d1">
+        <div class="pro-name">No surprise costs.</div>
+        <div class="pro-desc">No "oh by the way, you need $7,000 in ad spend." No hidden platform fees. No additional contractors you didn't approve. What's quoted is what's invested. If we recommend additional investment, it comes with a business case and your approval first.</div>
+      </div>
+      <div class="pro-item r d2">
+        <div class="pro-name">Fix Medical Group stays untouched.</div>
+        <div class="pro-desc">We're building the ShawnRobek.com personal brand layer. Your clinic operations, your patient care, your team, your systems continue exactly as they are. No disruption to the business that pays the bills.</div>
+      </div>
+      <div class="pro-item r d3">
+        <div class="pro-name">StoryBrand work stays intact.</div>
+        <div class="pro-desc">We supplement and accelerate what you're doing in the mastermind, not replace it. When you sit down with Don and Wes in April, you'll be better prepared because of the work we've already done together, not starting over with a different framework.</div>
+      </div>
+      <div class="pro-item r d4">
+        <div class="pro-name">Your methodology leads.</div>
+        <div class="pro-desc">The 3-Pillar System is yours. We position it, name it, and help the market understand it. We don't alter it, dilute it, or replace it with something generic. You've spent 27 years refining the clinical approach. Our job is to make it visible, not to second-guess it.</div>
+      </div>
+      <div class="pro-item elevated r d5">
+        <div class="pro-name">Jesika can see the numbers.</div>
+        <div class="pro-desc">Milestones, timelines, deliverables, and results reported clearly and consistently. Not promises. Not "trust us." Not a three-month black box where you keep pouring money in and hoping something comes out the other end. If it's working, you'll see it. If it's not, we'll tell you before you have to ask.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TESTIMONIALS ======= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="testi-head r">
+      <h2 class="testi-h">What It's Like</h2>
+    </div>
+
+    <div class="testi-grid r d1">
+      <div class="testi-card">
+        <p class="testi-text">"We didn't just get great work. We got a world-class experience. They brought clarity, confidence, and world-class service every step of the way. We didn't just walk away with an amazing website and marketing &mdash; we walked away with momentum."</p>
+        <div class="testi-author">
+          <div class="testi-line"></div>
+          <div>
+            <div class="testi-name">Kevin J.</div>
+            <div class="testi-role">Business Coach &middot; Personal Brand Strategist &middot; Virtual CMO</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-text">"Illuminated took the time to really learn about our business. From start to finish, we could tell they cared and were committed to getting the project done right. We thoroughly enjoyed the process and love our outcome."</p>
+        <div class="testi-author">
+          <div class="testi-line"></div>
+          <div>
+            <div class="testi-name">Katrina L.</div>
+            <div class="testi-role">Chief Retail Officer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-text">"Before working with Illuminated, our process was complicated and hard to manage. They designed and implemented a system that reflects how our team actually operates, with automation, visibility, and structure tailored to our real-world process."</p>
+        <div class="testi-author">
+          <div class="testi-line"></div>
+          <div>
+            <div class="testi-name">Brooke K.</div>
+            <div class="testi-role">Sales and Service Team Lead</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= THE PLAN ======= -->
+<section id="plan-recap">
+  <div class="wrap">
+    <div class="eyebrow dark r" style="justify-content:center;margin-bottom:40px;">The Plan</div>
+    <h2 class="r d1" style="font-family:var(--serif);font-size:clamp(36px,4vw,58px);font-weight:400;line-height:1.12;color:var(--ton-light);text-align:center;margin-bottom:60px;">Here's how we get started.</h2>
+
+    <div class="plan-steps r d1">
+      <div class="plan-step">
+        <div class="plan-n">01</div>
+        <h3 class="plan-h">Pick Your Path</h3>
+        <p class="plan-p">We align on scope, timeline, and commitment. Blueprint alone, or the 90-Day Partnership. Once that's decided, we schedule your kick-off within the week.</p>
+      </div>
+      <div class="plan-step">
+        <div class="plan-n">02</div>
+        <h3 class="plan-h">Start with the Blueprint</h3>
+        <p class="plan-p">We deep dive into your brand, methodology, content, and audiences. The live launch gets addressed in Week 1. While the Blueprint takes shape, your growth team is being assembled in parallel (if you've committed to the partnership).</p>
+      </div>
+      <div class="plan-step">
+        <div class="plan-n">03</div>
+        <h3 class="plan-h">Build with Confidence</h3>
+        <p class="plan-p">Your growth team is in place, executing the Blueprint roadmap alongside you, with both the strategy and the execution needed to move toward a community, a named methodology, and a brand that matches the career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA ======= -->
+<section id="cta">
+  <img id="cta-circle" src="ia-assets/logo-circle.png" alt="">
+  <div class="wrap-sm">
+    <div class="eyebrow r" style="justify-content:center;margin-bottom:28px;">The Next Step</div>
+    <h2 class="cta-h r d1">Your expertise doesn't have to stay invisible any longer. <em>Let's surface it.</em></h2>
+
+    <div class="cta-team r d3">
+      <div class="cta-member">
+        <div class="cta-ava">
+          <img src="https://www.illuminatedagency.com/wp-content/uploads/2024/01/DJ-Soults-headshot.webp" alt="DJ Soults">
+        </div>
+        <div class="cta-mname">DJ Soults</div>
+        <div class="cta-mrole">Founder &amp; CEO</div>
+      </div>
+      <div class="cta-member">
+        <div class="cta-ava">
+          <img src="https://www.illuminatedagency.com/wp-content/uploads/2025/03/Bartos-Michael-001-scaled-e1742239217940.jpg" alt="Michael Bartos">
+        </div>
+        <div class="cta-mname">Michael Bartos</div>
+        <div class="cta-mrole">Director of Growth</div>
+      </div>
+      <div class="cta-member">
+        <div class="cta-ava">
+          <img src="https://www.illuminatedagency.com/wp-content/uploads/2024/01/Katelyn-Soults-headshot-2021.webp" alt="Katelyn Soults">
+        </div>
+        <div class="cta-mname">Katelyn Soults</div>
+        <div class="cta-mrole">Chief Experience Officer</div>
+      </div>
+    </div>
+
+    <div class="r d4" style="margin-top:64px;padding-top:48px;border-top:1px solid var(--border-dark);display:flex;flex-direction:column;align-items:center;gap:20px;">
+      <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ton-muted);">Certified &amp; Partnered</div>
+      <img src="ia-assets/2badges.png" alt="StoryBrand Agency &middot; Unreasonable Hospitality Certified" style="max-width:420px;width:100%;height:auto;opacity:0.85;filter:drop-shadow(0 2px 12px rgba(0,0,0,0.4));">
+    </div>
+  </div>
+</section>
+
+<!-- ======= SIDEBAR TOC ======= -->
+<nav id="toc" aria-label="Page sections">
+  <a href="#hero" class="toc-item" data-section="hero"><span class="toc-label">Intro</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#listening" class="toc-item" data-section="listening"><span class="toc-label">What We Heard</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#vision" class="toc-item" data-section="vision"><span class="toc-label">Vision</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#situation" class="toc-item" data-section="situation"><span class="toc-label">Diagnosis</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#framework" class="toc-item" data-section="framework"><span class="toc-label">Approach</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#phases" class="toc-item" data-section="phases"><span class="toc-label">Phases</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#investment" class="toc-item" data-section="investment"><span class="toc-label">Investment</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#ship" class="toc-item" data-section="ship"><span class="toc-label">First 90 Days</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#protect" class="toc-item" data-section="protect"><span class="toc-label">Stability</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#testimonials" class="toc-item" data-section="testimonials"><span class="toc-label">Testimonials</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#plan-recap" class="toc-item" data-section="plan-recap"><span class="toc-label">The Plan</span><span class="toc-dot"></span></a>
+  <div class="toc-line"></div>
+  <a href="#cta" class="toc-item" data-section="cta"><span class="toc-label">Next Step</span><span class="toc-dot"></span></a>
+</nav>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-copy">&copy; 2026 Illuminated &middot; Confidential</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <img src="ia-assets/logo-circle.png" alt="Illuminated" style="height:32px;width:auto;opacity:0.2;mix-blend-mode:screen;">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= SCRIPTS ======= -->
+<script>
+  /* Nav scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('s', scrollY > 60), { passive: true });
+
+  /* Reveal Observer */
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('on');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.r,.qcard,.pro-item,.opp-card,.plan-step').forEach(el => revObs.observe(el));
+
+  // Hero fires immediately
+  setTimeout(() => {
+    document.querySelectorAll('#hero .r').forEach(el => el.classList.add('on'));
+  }, 120);
+
+  /* Sidebar TOC */
+  const tocItems = document.querySelectorAll('#toc .toc-item');
+  const sections = ['hero','listening','vision','situation','framework','phases','investment','ship','protect','testimonials','plan-recap','cta'];
+
+  function updateToc() {
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.45) current = id;
+    });
+    tocItems.forEach(item => {
+      item.classList.toggle('active', item.dataset.section === current);
+    });
+  }
+  window.addEventListener('scroll', updateToc, { passive: true });
+  updateToc();
+</script>
+
+</body>
+</html>
